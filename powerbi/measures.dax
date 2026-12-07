@@ -1,0 +1,62 @@
+Delivered orders = COUNTROWS(bi_orders)
+Item sales BRL = DIVIDE(SUM(bi_orders[sales_cents]), 100)
+Customer payments BRL = DIVIDE(SUM(bi_orders[payment_cents]), 100)
+AOV BRL = DIVIDE([Item sales BRL], [Delivered orders])
+
+Prior month sales BRL =
+CALCULATE([Item sales BRL], DATEADD(dim_date[purchase_date], -1, MONTH))
+
+Sales MoM % =
+DIVIDE([Item sales BRL] - [Prior month sales BRL], [Prior month sales BRL])
+
+Prior month delivered orders =
+CALCULATE([Delivered orders], DATEADD(dim_date[purchase_date], -1, MONTH))
+
+Orders MoM % =
+DIVIDE([Delivered orders] - [Prior month delivered orders], [Prior month delivered orders])
+
+Prior month AOV BRL =
+CALCULATE([AOV BRL], DATEADD(dim_date[purchase_date], -1, MONTH))
+
+AOV MoM % =
+DIVIDE([AOV BRL] - [Prior month AOV BRL], [Prior month AOV BRL])
+
+Delivery eligible = COUNT(bi_orders[delay_days])
+
+Late orders =
+CALCULATE([Delivered orders], KEEPFILTERS(bi_orders[delay_days] > 0))
+
+Late rate = DIVIDE([Late orders], [Delivery eligible])
+
+Reviewed orders = COUNT(bi_orders[review_score])
+Average review = AVERAGE(bi_orders[review_score])
+
+Late average review =
+CALCULATE([Average review], KEEPFILTERS(bi_orders[delivery_group] = "Late"))
+
+On-time average review =
+CALCULATE([Average review], KEEPFILTERS(bi_orders[delivery_group] = "On time or early"))
+
+Eligible repeat customers = SUM(bi_repeat[eligible_90d])
+Repeat customers within 90 days = SUM(bi_repeat[repeated_90d])
+90-day repeat rate = DIVIDE([Repeat customers within 90 days], [Eligible repeat customers])
+
+Observed cohort retention =
+IF(
+    HASONEVALUE(bi_cohorts[month_offset]),
+    DIVIDE(
+        CALCULATE(SUM(bi_cohorts[active_customers]), bi_cohorts[observed] = 1),
+        CALCULATE(SUM(bi_cohorts[cohort_size]), bi_cohorts[observed] = 1)
+    )
+)
+
+Category and seller item sales BRL = DIVIDE(SUM(bi_items[sales_cents]), 100)
+Units sold = COUNTROWS(bi_items)
+Item orders = DISTINCTCOUNT(bi_items[order_id])
+Route eligible orders = COUNTROWS(bi_routes)
+
+Route late orders =
+CALCULATE([Route eligible orders], KEEPFILTERS(bi_routes[delay_days] > 0))
+
+Route late rate = DIVIDE([Route late orders], [Route eligible orders])
+Route average review = AVERAGE(bi_routes[review_score])

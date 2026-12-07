@@ -1,0 +1,98 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "a1f2bd70d7415cc1be47",
+  "position": {
+    "x": 24,
+    "y": 148,
+    "z": 11000,
+    "height": 254,
+    "width": 412,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "columnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_orders"
+                    }
+                  },
+                  "Property": "delivery_group"
+                }
+              },
+              "queryRef": "bi_orders.delivery_group",
+              "nativeQueryRef": "delivery_group",
+              "active": true,
+              "displayName": "Delivery outcome"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_orders"
+                    }
+                  },
+                  "Property": "Average review"
+                }
+              },
+              "queryRef": "bi_orders.Average review",
+              "nativeQueryRef": "Average review"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_orders"
+                    }
+                  },
+                  "Property": "Reviewed orders"
+                }
+              },
+              "queryRef": "bi_orders.Reviewed orders",
+              "nativeQueryRef": "Reviewed orders"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Review score by delivery outcome'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "7b4e29d88014559a8fc4",
+  "position": {
+    "x": 24,
+    "y": 148,
+    "z": 5000,
+    "height": 192,
+    "width": 1232,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_cohort"
+                    }
+                  },
+                  "Property": "cohort_month"
+                }
+              },
+              "queryRef": "dim_cohort.cohort_month",
+              "nativeQueryRef": "cohort_month",
+              "active": true,
+              "displayName": "First-order month"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_orders"
+                    }
+                  },
+                  "Property": "90-day repeat rate"
+                }
+              },
+              "queryRef": "bi_orders.90-day repeat rate",
+              "nativeQueryRef": "90-day repeat rate"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_orders"
+                    }
+                  },
+                  "Property": "Eligible repeat customers"
+                }
+              },
+              "queryRef": "bi_orders.Eligible repeat customers",
+              "nativeQueryRef": "Eligible repeat customers"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'90-day repeat purchase rate by cohort'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

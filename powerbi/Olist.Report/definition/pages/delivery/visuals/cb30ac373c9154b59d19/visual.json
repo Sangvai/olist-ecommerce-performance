@@ -1,0 +1,143 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "cb30ac373c9154b59d19",
+  "position": {
+    "x": 24,
+    "y": 418,
+    "z": 11000,
+    "height": 278,
+    "width": 750,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_routes"
+                    }
+                  },
+                  "Property": "seller_state"
+                }
+              },
+              "queryRef": "bi_routes.seller_state",
+              "nativeQueryRef": "seller_state",
+              "active": true,
+              "displayName": "Seller state"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_state"
+                    }
+                  },
+                  "Property": "customer_state"
+                }
+              },
+              "queryRef": "dim_state.customer_state",
+              "nativeQueryRef": "customer_state",
+              "active": true,
+              "displayName": "Customer state"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_seller"
+                    }
+                  },
+                  "Property": "seller_id"
+                }
+              },
+              "queryRef": "dim_seller.seller_id",
+              "nativeQueryRef": "seller_id",
+              "active": true,
+              "displayName": "Seller"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_orders"
+                    }
+                  },
+                  "Property": "Route eligible orders"
+                }
+              },
+              "queryRef": "bi_orders.Route eligible orders",
+              "nativeQueryRef": "Route eligible orders",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_orders"
+                    }
+                  },
+                  "Property": "Route late orders"
+                }
+              },
+              "queryRef": "bi_orders.Route late orders",
+              "nativeQueryRef": "Route late orders",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_orders"
+                    }
+                  },
+                  "Property": "Route late rate"
+                }
+              },
+              "queryRef": "bi_orders.Route late rate",
+              "nativeQueryRef": "Route late rate",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Single-seller delivery routes'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+/data/raw/
+/archive.zip
+/olist-ecommerce-performance.zip
+/outputs/
+__pycache__/
+*.pyc
+*.pbix
+*.pbit
+.venv/
+/Olist-PowerBI-project.zip
+**/.pbi/
+**/.platform

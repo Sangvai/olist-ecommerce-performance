@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "97d910f50e9c535cbca9",
+  "position": {
+    "x": 24,
+    "y": 20,
+    "z": 5000,
+    "height": 112,
+    "width": 398,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_orders"
+                    }
+                  },
+                  "Property": "Eligible repeat customers"
+                }
+              },
+              "queryRef": "bi_orders.Eligible repeat customers",
+              "nativeQueryRef": "Eligible repeat customers"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

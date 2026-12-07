@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "ed20a1d3c8355633a1fe",
+  "position": {
+    "x": 434,
+    "y": 20,
+    "z": 5000,
+    "height": 112,
+    "width": 398,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_orders"
+                    }
+                  },
+                  "Property": "Repeat customers within 90 days"
+                }
+              },
+              "queryRef": "bi_orders.Repeat customers within 90 days",
+              "nativeQueryRef": "Repeat customers within 90 days"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

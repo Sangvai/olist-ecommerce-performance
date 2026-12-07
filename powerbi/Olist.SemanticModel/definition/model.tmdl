@@ -1,0 +1,25 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["OlistOutputFolder","dim_date","dim_state","dim_seller","dim_cohort","bi_orders","bi_items","bi_routes","bi_repeat","bi_cohorts"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_date
+ref table dim_state
+ref table dim_seller
+ref table dim_cohort
+ref table bi_orders
+ref table bi_items
+ref table bi_routes
+ref table bi_repeat
+ref table bi_cohorts
+
+ref cultureInfo en-US

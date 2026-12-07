@@ -1,0 +1,21 @@
+table dim_cohort
+	lineageTag: 480717d2-05d8-580f-a742-5573abb36dcd
+
+	column cohort_month
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: b5b83d23-3a6d-58f0-8b12-dedb6b0f75c9
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dim_cohort = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OlistOutputFolder & "\dim_cohort.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"cohort_month", type date}}, "en-US")
+				in Typed

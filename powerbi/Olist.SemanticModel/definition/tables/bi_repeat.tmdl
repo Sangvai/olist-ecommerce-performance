@@ -1,0 +1,39 @@
+table bi_repeat
+	lineageTag: c1a7ea91-46b2-5729-8c02-e97af2d64d91
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: 79efa101-557b-52ca-a0b5-d1f4e785e11e
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+	column cohort_month
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 29a9e954-4205-52e7-8856-848b99d3a558
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column eligible_90d
+		dataType: int64
+		lineageTag: 4ab8ec5d-629e-5e35-9f7c-b5a7a151ca17
+		summarizeBy: none
+		sourceColumn: eligible_90d
+
+	column repeated_90d
+		dataType: int64
+		lineageTag: df838c17-6038-5067-b48f-b5bd3dd2f823
+		summarizeBy: none
+		sourceColumn: repeated_90d
+
+	partition bi_repeat = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OlistOutputFolder & "\bi_repeat.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"customer_unique_id", type text}, {"cohort_month", type date}, {"eligible_90d", Int64.Type}, {"repeated_90d", Int64.Type}}, "en-US")
+				in Typed

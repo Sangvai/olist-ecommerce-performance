@@ -1,0 +1,193 @@
+table bi_orders
+	lineageTag: 3cc614fe-9983-5025-a66f-362db2156078
+
+	measure 'Delivered orders' = COUNTROWS(bi_orders)
+		formatString: #,0
+		lineageTag: b2c2c572-7511-5824-9940-eab4d7ce8bd3
+
+	measure 'Item sales BRL' = DIVIDE(SUM(bi_orders[sales_cents]), 100)
+		formatString: "R$" #,0.00
+		lineageTag: 8c8e89d2-8edd-5e26-a64d-da3f747c12dc
+
+	measure 'Customer payments BRL' = DIVIDE(SUM(bi_orders[payment_cents]), 100)
+		formatString: "R$" #,0.00
+		lineageTag: cfab8892-f109-5642-998a-3f572d26a57d
+
+	measure 'AOV BRL' = DIVIDE([Item sales BRL], [Delivered orders])
+		formatString: "R$" #,0.00
+		lineageTag: 4c08ddd8-b480-54fa-9674-e5f9137d6570
+
+	measure 'Prior month sales BRL' = CALCULATE([Item sales BRL], DATEADD(dim_date[purchase_date], -1, MONTH))
+		formatString: "R$" #,0.00
+		lineageTag: 7f609506-c027-5242-bbb3-a537d990ce9b
+
+	measure 'Sales MoM %' = DIVIDE([Item sales BRL] - [Prior month sales BRL], [Prior month sales BRL])
+		formatString: 0.00%
+		lineageTag: ab1b87d4-5bf7-5cdc-99a6-9ca70a99525e
+
+	measure 'Prior month delivered orders' = CALCULATE([Delivered orders], DATEADD(dim_date[purchase_date], -1, MONTH))
+		formatString: #,0
+		lineageTag: ef0617c1-7bfc-5bdc-9f4a-8dee0be60e59
+
+	measure 'Orders MoM %' = DIVIDE([Delivered orders] - [Prior month delivered orders], [Prior month delivered orders])
+		formatString: 0.00%
+		lineageTag: 68eccbdb-4f81-56fa-8d65-ec940608d2db
+
+	measure 'Prior month AOV BRL' = CALCULATE([AOV BRL], DATEADD(dim_date[purchase_date], -1, MONTH))
+		formatString: "R$" #,0.00
+		lineageTag: 5b1566b6-14be-59fe-b0f9-09a6ca94d10b
+
+	measure 'AOV MoM %' = DIVIDE([AOV BRL] - [Prior month AOV BRL], [Prior month AOV BRL])
+		formatString: 0.00%
+		lineageTag: 175e2bdf-2604-5022-8711-e5b2de3a41d6
+
+	measure 'Delivery eligible' = COUNT(bi_orders[delay_days])
+		formatString: #,0
+		lineageTag: 624e49ef-8252-508c-bf4b-7960faf7c575
+
+	measure 'Late orders' = CALCULATE([Delivered orders], KEEPFILTERS(bi_orders[delay_days] > 0))
+		formatString: #,0
+		lineageTag: d08ef910-9ba6-5ed5-a52b-5c2e3cb4b566
+
+	measure 'Late rate' = DIVIDE([Late orders], [Delivery eligible])
+		formatString: 0.00%
+		lineageTag: 3e3d7032-fdac-5288-adcd-648de2201526
+
+	measure 'Reviewed orders' = COUNT(bi_orders[review_score])
+		formatString: #,0
+		lineageTag: e39fd5b9-83fc-5867-b902-b7da11ab6078
+
+	measure 'Average review' = AVERAGE(bi_orders[review_score])
+		formatString: 0.00
+		lineageTag: d7111b3e-01b8-51ce-a384-358e648657e0
+
+	measure 'Late average review' = CALCULATE([Average review], KEEPFILTERS(bi_orders[delivery_group] = "Late"))
+		formatString: 0.00
+		lineageTag: 0f753df9-1bc4-5668-aa51-0cb50fc6c5a2
+
+	measure 'On-time average review' = CALCULATE([Average review], KEEPFILTERS(bi_orders[delivery_group] = "On time or early"))
+		formatString: 0.00
+		lineageTag: 5369dc2f-77c2-570d-8371-ad6d5744b41c
+
+	measure 'Eligible repeat customers' = SUM(bi_repeat[eligible_90d])
+		formatString: #,0
+		lineageTag: 3770242d-23a9-5271-9f76-60de154c994e
+
+	measure 'Repeat customers within 90 days' = SUM(bi_repeat[repeated_90d])
+		formatString: #,0
+		lineageTag: a2dc1475-c5eb-54bc-b202-876ee0a0f017
+
+	measure '90-day repeat rate' = DIVIDE([Repeat customers within 90 days], [Eligible repeat customers])
+		formatString: 0.00%
+		lineageTag: 8e766ee0-b89d-5c03-a6d0-c53b7906fa53
+
+	measure 'Observed cohort retention' = IF( HASONEVALUE(bi_cohorts[month_offset]), DIVIDE( CALCULATE(SUM(bi_cohorts[active_customers]), bi_cohorts[observed] = 1), CALCULATE(SUM(bi_cohorts[cohort_size]), bi_cohorts[observed] = 1) ) )
+		formatString: 0.00%
+		lineageTag: 80bc3fd0-059c-55bb-8638-8edc1da9303c
+
+	measure 'Category and seller item sales BRL' = DIVIDE(SUM(bi_items[sales_cents]), 100)
+		formatString: "R$" #,0.00
+		lineageTag: f9c05b0a-b7bd-51f4-9d7a-6e96fae2e4d0
+
+	measure 'Units sold' = COUNTROWS(bi_items)
+		formatString: #,0
+		lineageTag: a7ddaff6-a62a-56c6-8343-5c049c676567
+
+	measure 'Item orders' = DISTINCTCOUNT(bi_items[order_id])
+		formatString: #,0
+		lineageTag: f4211618-0e57-5c4b-8636-feb290497fee
+
+	measure 'Route eligible orders' = COUNTROWS(bi_routes)
+		formatString: #,0
+		lineageTag: 143905dc-4a51-5c62-97d3-84cfaf211cd0
+
+	measure 'Route late orders' = CALCULATE([Route eligible orders], KEEPFILTERS(bi_routes[delay_days] > 0))
+		formatString: #,0
+		lineageTag: ed3cbb12-13bc-57b3-8034-01c8bd2dbcbc
+
+	measure 'Route late rate' = DIVIDE([Route late orders], [Route eligible orders])
+		formatString: 0.00%
+		lineageTag: 4eab6045-822f-5c74-9361-1eac28175174
+
+	measure 'Route average review' = AVERAGE(bi_routes[review_score])
+		formatString: 0.00
+		lineageTag: 57d5a810-ce58-53c8-8401-e9117b3f626f
+
+	column order_id
+		dataType: string
+		lineageTag: cc36c2ee-b530-583d-8939-93c5938b638f
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column purchase_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 16be4c54-d5b7-5f87-90fe-1f4e27853e0e
+		summarizeBy: none
+		sourceColumn: purchase_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column customer_state
+		dataType: string
+		lineageTag: a896cf60-6312-595b-87ff-c0cc1cf27b2c
+		summarizeBy: none
+		sourceColumn: customer_state
+
+	column sales_cents
+		dataType: int64
+		lineageTag: 3a40da92-67fb-585f-ae4a-28d9cf9450e6
+		summarizeBy: none
+		sourceColumn: sales_cents
+
+	column freight_cents
+		dataType: int64
+		lineageTag: 2e025c32-2c00-5f7b-a05e-104f6b9dd52f
+		summarizeBy: none
+		sourceColumn: freight_cents
+
+	column payment_cents
+		dataType: int64
+		lineageTag: a7e4e15f-3eb7-5157-9d00-6980b2f798b4
+		summarizeBy: none
+		sourceColumn: payment_cents
+
+	column payment_count
+		dataType: int64
+		lineageTag: c56dd319-3e69-52cd-b741-3a2b44dea752
+		summarizeBy: none
+		sourceColumn: payment_count
+
+	column review_score
+		dataType: int64
+		lineageTag: f0d8aa42-d65d-523a-a91d-7c374d6b3d4e
+		summarizeBy: none
+		sourceColumn: review_score
+
+	column delay_days
+		dataType: int64
+		lineageTag: c44daae0-3a4f-5e2f-ade1-20e06f7aa681
+		summarizeBy: none
+		sourceColumn: delay_days
+
+	column delivery_group
+		dataType: string
+		lineageTag: ad300edf-78a8-53ee-bffa-225a29b2c303
+		summarizeBy: none
+		sourceColumn: delivery_group
+
+	column seller_count
+		dataType: int64
+		lineageTag: df2b698d-e02d-5fa5-ab4c-b06886eec8af
+		summarizeBy: none
+		sourceColumn: seller_count
+
+	partition bi_orders = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OlistOutputFolder & "\bi_orders.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"order_id", type text}, {"purchase_date", type date}, {"customer_state", type text}, {"sales_cents", Int64.Type}, {"freight_cents", Int64.Type}, {"payment_cents", Int64.Type}, {"payment_count", Int64.Type}, {"review_score", Int64.Type}, {"delay_days", Int64.Type}, {"delivery_group", type text}, {"seller_count", Int64.Type}}, "en-US")
+				in Typed

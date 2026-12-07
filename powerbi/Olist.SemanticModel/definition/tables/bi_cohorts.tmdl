@@ -1,0 +1,54 @@
+table bi_cohorts
+	lineageTag: 44aa5e3c-dcc1-5b1e-9251-cc17fc093cb1
+
+	column cohort_month
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: e7247277-4b1a-59bb-a745-e08ebfffa580
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cohort_size
+		dataType: int64
+		lineageTag: b8108a46-0745-5a83-a633-13deff6dd060
+		summarizeBy: none
+		sourceColumn: cohort_size
+
+	column month_offset
+		dataType: int64
+		lineageTag: 8045376f-7903-5284-8ccd-4a486c631405
+		summarizeBy: none
+		sourceColumn: month_offset
+
+	column activity_month
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 1720b884-75b3-54cb-b056-ce80f27bcf70
+		summarizeBy: none
+		sourceColumn: activity_month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column observed
+		dataType: int64
+		lineageTag: e7236ebc-a251-5569-9ab6-84f47c1791a8
+		summarizeBy: none
+		sourceColumn: observed
+
+	column active_customers
+		dataType: int64
+		lineageTag: 5b6a8b2f-cce1-5c7c-ae61-288bf861f069
+		summarizeBy: none
+		sourceColumn: active_customers
+
+	partition bi_cohorts = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OlistOutputFolder & "\bi_cohorts.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"cohort_month", type date}, {"cohort_size", Int64.Type}, {"month_offset", Int64.Type}, {"activity_month", type date}, {"observed", Int64.Type}, {"active_customers", Int64.Type}}, "en-US")
+				in Typed

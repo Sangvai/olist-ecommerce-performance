@@ -1,0 +1,57 @@
+table dim_date
+	lineageTag: 7a5d98e1-381c-5bca-aec2-accc01e400fe
+	dataCategory: Time
+
+	column purchase_date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-MM-dd
+		lineageTag: 6b300bb2-ba49-5f1b-9f7c-335fe2a43ecf
+		summarizeBy: none
+		sourceColumn: purchase_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column month_start
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: fa1e4ba5-a460-56a5-a842-aef18def8d49
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year_month
+		dataType: string
+		lineageTag: 7a907e62-c8f9-5ba1-b65c-95bf684c61f5
+		summarizeBy: none
+		sourceColumn: year_month
+		sortByColumn: month_start
+
+	column year
+		dataType: int64
+		lineageTag: 9718e1a1-df78-5cc3-b614-11896a670eba
+		summarizeBy: none
+		sourceColumn: year
+
+	column month_number
+		dataType: int64
+		lineageTag: 8bf0a234-e7b5-58a1-a015-cdce3781d41a
+		summarizeBy: none
+		sourceColumn: month_number
+
+	column in_scope
+		dataType: int64
+		lineageTag: f728e58a-d428-5c0b-86c2-4245008be460
+		summarizeBy: none
+		sourceColumn: in_scope
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OlistOutputFolder & "\dim_date.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"purchase_date", type date}, {"month_start", type date}, {"year_month", type text}, {"year", Int64.Type}, {"month_number", Int64.Type}, {"in_scope", Int64.Type}}, "en-US")
+				in Typed

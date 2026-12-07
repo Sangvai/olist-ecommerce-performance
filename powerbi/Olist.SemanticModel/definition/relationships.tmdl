@@ -1,0 +1,39 @@
+relationship ffa70264-121b-528c-a394-894451e7e55a
+	fromColumn: bi_orders.purchase_date
+	toColumn: dim_date.purchase_date
+
+relationship faf17e5d-80f5-500e-b6d5-e83caf42fdb2
+	fromColumn: bi_items.purchase_date
+	toColumn: dim_date.purchase_date
+
+relationship 2f8037d4-ef7b-5a3e-80bc-5a3971608a6d
+	fromColumn: bi_routes.purchase_date
+	toColumn: dim_date.purchase_date
+
+relationship 7f48da23-69ff-5307-a385-b329e0193008
+	fromColumn: bi_orders.customer_state
+	toColumn: dim_state.customer_state
+
+relationship e76316e9-a3b7-58cd-895c-74d618fd1af6
+	fromColumn: bi_items.customer_state
+	toColumn: dim_state.customer_state
+
+relationship ff0994d6-7b23-5a13-92bf-01380fab4140
+	fromColumn: bi_routes.customer_state
+	toColumn: dim_state.customer_state
+
+relationship bacfba08-f712-5c0f-ab8c-dcb1d209a6c7
+	fromColumn: bi_items.seller_id
+	toColumn: dim_seller.seller_id
+
+relationship 581d92e4-efcf-5823-ae75-ad2f33ef0dcd
+	fromColumn: bi_routes.seller_id
+	toColumn: dim_seller.seller_id
+
+relationship 04620304-58a0-53b3-b8cd-8cfe7ceaf0a2
+	fromColumn: bi_repeat.cohort_month
+	toColumn: dim_cohort.cohort_month
+
+relationship bae7a042-5d60-5fcc-acfb-26501870483c
+	fromColumn: bi_cohorts.cohort_month
+	toColumn: dim_cohort.cohort_month

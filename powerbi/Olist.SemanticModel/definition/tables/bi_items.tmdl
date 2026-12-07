@@ -1,0 +1,69 @@
+table bi_items
+	lineageTag: 9ba20a1d-e3e8-5aa3-9e35-65ec654950c1
+
+	column order_id
+		dataType: string
+		lineageTag: bf644ae8-b83a-5aa5-b81b-99067fb48619
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column order_item_id
+		dataType: int64
+		lineageTag: 16d64f73-73f6-5a73-9e60-f8f9fd2ab9b5
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+	column purchase_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 9da2fb77-cc23-587f-b64d-567db2fc3267
+		summarizeBy: none
+		sourceColumn: purchase_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column customer_state
+		dataType: string
+		lineageTag: c8639b0a-7528-53b4-8b2a-f6951146bc41
+		summarizeBy: none
+		sourceColumn: customer_state
+
+	column seller_id
+		dataType: string
+		lineageTag: 0ec53b2c-f5a0-5ab9-80be-9a788752cdde
+		summarizeBy: none
+		sourceColumn: seller_id
+
+	column seller_state
+		dataType: string
+		lineageTag: 7264af5a-e96d-5033-a5fd-7532c8d6818a
+		summarizeBy: none
+		sourceColumn: seller_state
+
+	column category
+		dataType: string
+		lineageTag: 09c5b378-e083-5354-be92-287854086a24
+		summarizeBy: none
+		sourceColumn: category
+
+	column sales_cents
+		dataType: int64
+		lineageTag: 8d372f60-b910-5f2f-8deb-5d36fd87ba3a
+		summarizeBy: none
+		sourceColumn: sales_cents
+
+	column freight_cents
+		dataType: int64
+		lineageTag: 92fdf3bc-f06e-5cb1-9997-f5c5db31c0a3
+		summarizeBy: none
+		sourceColumn: freight_cents
+
+	partition bi_items = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OlistOutputFolder & "\bi_items.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"order_id", type text}, {"order_item_id", Int64.Type}, {"purchase_date", type date}, {"customer_state", type text}, {"seller_id", type text}, {"seller_state", type text}, {"category", type text}, {"sales_cents", Int64.Type}, {"freight_cents", Int64.Type}}, "en-US")
+				in Typed

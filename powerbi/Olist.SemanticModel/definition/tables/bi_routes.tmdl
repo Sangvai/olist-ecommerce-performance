@@ -1,0 +1,69 @@
+table bi_routes
+	lineageTag: eca8712d-8684-52f6-aee2-74a9715ff92a
+
+	column purchase_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: bf88b730-c199-58f4-b8f1-2c5875d674dc
+		summarizeBy: none
+		sourceColumn: purchase_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column customer_state
+		dataType: string
+		lineageTag: 7f248d99-f4b3-5121-831c-89cf6d9c9f7a
+		summarizeBy: none
+		sourceColumn: customer_state
+
+	column seller_state
+		dataType: string
+		lineageTag: d5d44b36-a85c-5b40-b81d-6ab806e9c946
+		summarizeBy: none
+		sourceColumn: seller_state
+
+	column seller_id
+		dataType: string
+		lineageTag: 12ccfc4d-5793-5196-97f5-c1781db6d3bf
+		summarizeBy: none
+		sourceColumn: seller_id
+
+	column route
+		dataType: string
+		lineageTag: f928030f-59a9-5862-817d-a21c0ed7d6e4
+		summarizeBy: none
+		sourceColumn: route
+
+	column order_id
+		dataType: string
+		lineageTag: 5596e9f7-8b1a-56d6-ad4c-a40f414eae0f
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column delay_days
+		dataType: int64
+		lineageTag: 71a08559-beaf-5060-9d39-ffeb58bc1ead
+		summarizeBy: none
+		sourceColumn: delay_days
+
+	column review_score
+		dataType: int64
+		lineageTag: ab83c3c3-e700-567e-b682-27535cf16f0f
+		summarizeBy: none
+		sourceColumn: review_score
+
+	column delivery_group
+		dataType: string
+		lineageTag: b6a85670-ca09-598c-9c08-350da9b74a4e
+		summarizeBy: none
+		sourceColumn: delivery_group
+
+	partition bi_routes = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OlistOutputFolder & "\bi_routes.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"purchase_date", type date}, {"customer_state", type text}, {"seller_state", type text}, {"seller_id", type text}, {"route", type text}, {"order_id", type text}, {"delay_days", Int64.Type}, {"review_score", Int64.Type}, {"delivery_group", type text}}, "en-US")
+				in Typed
